@@ -1,18 +1,12 @@
 import type { Metadata } from "next"
-import { ArrowUpRight, Download } from "@/components/iconos"
+import { GaleriaLogos } from "@/components/galeria-logos"
+import { ArrowUpRight } from "@/components/iconos"
 import { PanelInstalar } from "@/components/instalar"
 import { CabeceraSeccion, TituloBloque } from "@/components/titulo"
-import { APP_EQUIPO, recurso } from "@/lib/rutas"
+import { notaRojo } from "@/lib/logos"
+import { APP_EQUIPO } from "@/lib/rutas"
 
 export const metadata: Metadata = { title: "Recursos" }
-
-const descargas = [
-  { titulo: "Logo FeSMC Canarias · fondo transparente", archivo: "/logos/logo-fesmc-canarias-transparente.png", formato: "PNG", vista: "/logos/logo-fesmc-canarias-transparente.webp", fondo: "tablero", uso: "Para fondos blancos o claros." },
-  { titulo: "Logo FeSMC Canarias · fondo blanco", archivo: "/logos/logo-fesmc-canarias-blanco.png", formato: "PNG", vista: "/logos/logo-fesmc-canarias-web.webp", fondo: "bg-white", uso: "Documentos e impresos sobre blanco." },
-  { titulo: "Logo FeSMC Canarias · web ligera", archivo: "/logos/logo-fesmc-canarias-web.webp", formato: "WebP", vista: "/logos/logo-fesmc-canarias-web.webp", fondo: "bg-white", uso: "Webs y correos (poco peso)." },
-  { titulo: "Logo FeSMC Canarias · fondo cian", archivo: "/logos/logo-fesmc-canarias-cian.png", formato: "PNG", vista: "/logos/logo-fesmc-canarias-cian.webp", fondo: "bg-cian", uso: "Versión oficial sobre cian #009FDF." },
-  { titulo: "Símbolo UGT · policromático", archivo: "/logos/simbolo-ugt.png", formato: "PNG 1024 px", vista: "/logos/simbolo-ugt-256.webp", fondo: "tablero", uso: "Iconos y avatares digitales." },
-]
 
 const enlaces = [
   { titulo: "App de comunicación del equipo", detalle: "Fichas, coordinación, calendario editorial y Sindi y Cato.", url: APP_EQUIPO },
@@ -25,30 +19,17 @@ export default function Recursos() {
   return (
     <>
       <CabeceraSeccion antetitulo="Descargas y enlaces" titulo="Recursos">
-        Logos listos para usar, enlaces útiles y la app del equipo. Para versiones negativas, vectoriales o plantillas, pregunta a la Oficina de la Marca.
+        Logos listos para usar, enlaces útiles y la app del equipo. Para vectoriales, plantillas o versiones que no estén aquí, pregunta a la Oficina de la Marca.
       </CabeceraSeccion>
       <div className="grid gap-14">
         <section aria-labelledby="logos">
-          <TituloBloque id="logos" titulo="Logos" />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {descargas.map((d) => (
-              <li key={d.archivo} className="flex flex-col overflow-hidden rounded-2xl ring-1 ring-gris-435/60">
-                <div className={`grid aspect-[16/7] place-items-center p-5 ${d.fondo}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={recurso(d.vista)} alt="" className="max-h-full max-w-full object-contain" loading="lazy" />
-                </div>
-                <div className="flex flex-1 flex-col gap-1 p-4">
-                  <h3 className="font-medium">{d.titulo}</h3>
-                  <p className="text-sm text-gris-437">{d.uso}</p>
-                  <a href={recurso(d.archivo)} download className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-rojo px-4 text-sm font-medium text-white hover:bg-rojo-oscuro">
-                    <Download className="size-4" aria-hidden /> Descargar {d.formato}
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 rounded-xl border-l-4 border-rojo bg-papel p-3 text-sm">
-            El archivo original del logo FeSMC Canarias usa un rojo algo más vivo (#FF0D33) que el oficial (#E4002B). Para impresos importantes, pide el archivo vectorial oficial a la Oficina de la Marca.
+          <TituloBloque id="logos" titulo="Logos oficiales">
+            Archivos oficiales recortados y listos para web. Usa la versión con volumen en digital y la plana solo para impresión a una tinta.
+          </TituloBloque>
+          <GaleriaLogos />
+          <p className="mt-6 rounded-xl border-l-4 border-rojo bg-papel p-3 text-sm">{notaRojo}</p>
+          <p className="mt-3 rounded-xl bg-papel p-3 text-sm">
+            Entre los archivos recibidos no hay versión negativa de FeSMC Canarias ni de FeSMC Canarias Tenerife. Sobre rojo o fondos oscuros, usa la negativa de UGT o la de FeSMC federal, o pide la negativa territorial a la Oficina de la Marca.
           </p>
         </section>
 

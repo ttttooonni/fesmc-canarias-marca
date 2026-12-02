@@ -17,7 +17,7 @@ describe("PWA", () => {
   })
   it("precarga iconos, logos y extractos", () => {
     const lista: string[] = listarRecursos(join(raiz, "public"))
-    for (const f of ["icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "logos/logo-fesmc-canarias-transparente.webp", "paginas/manual-06.webp"]) expect(lista).toContain(f)
+    for (const f of ["icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "logos/oficiales/fesmc-canarias.webp", "logos/oficiales/ugt-negativo-volumen.png", "paginas/manual-06.webp"]) expect(lista).toContain(f)
   })
   it("el service worker existe y lee precache.json", () => {
     const sw = readFileSync(join(raiz, "public/sw.js"), "utf8")

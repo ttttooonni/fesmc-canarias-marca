@@ -1,5 +1,5 @@
 import type { Escena } from "@/lib/test-logo"
-import { LogoFesmc, SimboloUgt } from "./logo"
+import { LogoFesmc, LogoOficialImg, SimboloUgt } from "./logo"
 
 const caja = "relative grid aspect-[16/9] w-full place-items-center overflow-hidden rounded-2xl ring-1 ring-gris-435/60"
 
@@ -94,6 +94,20 @@ export function EscenaLogo({ escena, etiqueta }: { escena: Escena; etiqueta?: st
               <span className="h-2 w-full rounded bg-gris-435" />
               <span className="h-2 w-1/2 rounded bg-gris-435" />
             </div>
+          </div>
+        </div>
+      )
+    case "negativo-oficial":
+      return (
+        <div className={`${caja} bg-rojo`} role="img" aria-label={alt}>
+          <LogoOficialImg archivo="ugt-negativo-volumen" className="w-[62%]" alt="" />
+        </div>
+      )
+    case "mancheta":
+      return (
+        <div className={`${caja} bg-white`} role="img" aria-label={alt}>
+          <div className="bg-rojo pt-[3%] pr-[18%] pb-[9%] pl-[3%]">
+            <LogoOficialImg archivo="ugt-negativo-plano" className="w-40 sm:w-48" alt="" />
           </div>
         </div>
       )

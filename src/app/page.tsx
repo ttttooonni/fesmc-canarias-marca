@@ -71,7 +71,7 @@ export default function Inicio() {
       <section aria-labelledby="secciones">
         <h2 id="secciones" className="text-2xl font-medium">Secciones</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[...secciones.slice(1), { ruta: "/test-logo/", titulo: "¿Está bien usado el logo?", corto: "", descripcion: "Pon a prueba tu ojo con 11 casos reales." }].map((s) => (
+          {[...secciones.slice(1), { ruta: "/test-logo/", titulo: "¿Está bien usado el logo?", corto: "", descripcion: "Pon a prueba tu ojo con 12 casos reales." }].map((s) => (
             <li key={s.ruta}>
               <Link href={s.ruta} className="group flex h-full items-start justify-between gap-3 rounded-2xl p-5 ring-1 ring-gris-435/60 transition hover:ring-2 hover:ring-rojo">
                 <span>

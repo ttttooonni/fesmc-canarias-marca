@@ -10,6 +10,8 @@ export type Escena =
   | "sin-aire"
   | "mono-digital"
   | "foto-ruidosa"
+  | "negativo-oficial"
+  | "mancheta"
 
 export type Pregunta = {
   id: string
@@ -42,7 +44,7 @@ export const preguntas: Pregunta[] = [
     escena: "sobre-rojo",
     contexto: "Post de Instagram con fondo rojo corporativo y el logo a color encima.",
     correcto: false,
-    explicacion: "Sobre rojo se usa la versión negativa (UGT en blanco). El logo a color se pierde sobre el rojo. Pide la versión negativa oficial.",
+    explicacion: "Sobre rojo se usa la versión negativa (UGT en blanco). El logo a color se pierde sobre el rojo. FeSMC Canarias no tiene negativa entre los archivos oficiales: usa la negativa de UGT o de FeSMC federal, o cambia el fondo.",
     referencia: "Manual 1.07 y 1.12 (págs. 11 y 16)",
   },
   {
@@ -110,6 +112,15 @@ export const preguntas: Pregunta[] = [
     referencia: "Manual 1.14 (pág. 18)",
   },
 ]
+
+preguntas.splice(4, 0, {
+  id: "p12",
+  escena: "negativo-oficial",
+  contexto: "Portada de un evento en rojo corporativo con el archivo oficial «UGT negativo con volumen».",
+  correcto: true,
+  explicacion: "Es la versión negativa policromática oficial, la indicada para fondos rojos. El archivo tiene exactamente el rojo #E4002B.",
+  referencia: "Manual 1.07 y 1.12 (págs. 11 y 16)",
+})
 
 export function puntuar(respuestas: Record<string, boolean>): { aciertos: number; total: number } {
   const aciertos = preguntas.filter((p) => respuestas[p.id] === p.correcto).length

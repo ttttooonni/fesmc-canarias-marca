@@ -31,7 +31,7 @@ describe("contenido", () => {
     const todo = Object.fromEntries(preguntas.map((p) => [p.id, p.correcto]))
     expect(puntuar(todo)).toEqual({ aciertos: preguntas.length, total: preguntas.length })
     expect(puntuar({}).aciertos).toBe(0)
-    expect(mensajeFinal(11, 11)).toMatch(/Pleno/)
+    expect(mensajeFinal(12, 12)).toMatch(/Pleno/)
     expect(preguntas.some((p) => p.correcto) && preguntas.some((p) => !p.correcto)).toBe(true)
   })
 })

@@ -3,7 +3,8 @@ import { BotonCopiar } from "@/components/copiar"
 import { EscenaLogo } from "@/components/escena"
 import { Fuente } from "@/components/fuente"
 import { CheckCircle2, XCircle } from "@/components/iconos"
-import { LogoFesmc, SimboloUgt } from "@/components/logo"
+import { LogoFesmc, LogoOficialImg, SimboloUgt } from "@/components/logo"
+import { logosOficiales } from "@/lib/logos"
 import { TarjetaColor } from "@/components/tarjeta-color"
 import { CabeceraSeccion, TituloBloque } from "@/components/titulo"
 import { colorPrincipal, coloresSecundarios, coloresTematicos } from "@/lib/colores"
@@ -24,7 +25,7 @@ const indice = [
   ["causas", "Causas mensuales"],
 ] as const
 
-const demosVivas: Record<string, "deformado" | "estirado" | "recoloreado" | undefined> = { ancho: "deformado", alto: "estirado", colores: "recoloreado" }
+const demosVivas: Record<string, "deformado" | "estirado" | "recoloreado" | "mancheta" | undefined> = { ancho: "deformado", alto: "estirado", colores: "recoloreado", mancheta: "mancheta" }
 const paginasConExtracto = [48, 52, 71, 75, 81, 82, 85]
 
 export default function Marca() {
@@ -130,23 +131,31 @@ export default function Marca() {
               <div className="grid grid-cols-2 gap-3">
                 <figure className="grid place-items-center gap-2 rounded-2xl bg-white p-5 ring-1 ring-gris-435/60">
                   <SimboloUgt className="size-28" alt="Símbolo UGT policromático" />
-                  <figcaption className="text-center text-xs text-gris-437">Símbolo policromático</figcaption>
+                  <figcaption className="text-center text-xs text-gris-437">Con volumen (policromático)</figcaption>
                 </figure>
                 <figure className="grid place-items-center gap-2 rounded-2xl bg-white p-5 ring-1 ring-gris-435/60">
                   <SimboloUgt mono className="size-28" alt="Símbolo UGT monocromático" />
-                  <figcaption className="text-center text-xs text-gris-437">Monocromático (solo una tinta)</figcaption>
+                  <figcaption className="text-center text-xs text-gris-437">Plano (monocromático, solo una tinta)</figcaption>
                 </figure>
               </div>
-              <Fuente pagina={9} apartado="1.05" />
+              <p className="text-xs text-gris-437">Recortados de los archivos oficiales n.º 12 y 04 · Manual 1.05 · pág. 9</p>
               <h3 className="mt-2 text-lg font-medium">Versiones de color</h3>
               <ul className="grid gap-2">
-                {versiones.map((v) => (
-                  <li key={v.nombre} className="rounded-xl bg-papel p-3 text-sm">
-                    <strong className="font-medium">{v.nombre}.</strong> {v.uso}
-                  </li>
-                ))}
+                {versiones.map((v) => {
+                  const l = logosOficiales.find((x) => x.id === v.logo)
+                  const fondo = v.logo === "ugt-neg-volumen" ? "bg-rojo" : v.logo === "ugt-perfil" ? "bg-gris-438" : "bg-white"
+                  return (
+                    <li key={v.nombre} className="grid grid-cols-[7.5rem_1fr] items-center gap-3 rounded-xl bg-papel p-3 text-sm">
+                      <span className={`grid h-14 place-items-center rounded-lg p-2 ${fondo}`}>{l ? <LogoOficialImg archivo={l.archivo} alt={l.nombre} className="max-h-full max-w-full" /> : null}</span>
+                      <span>
+                        <strong className="font-medium">{v.nombre}.</strong> {v.uso}
+                      </span>
+                    </li>
+                  )
+                })}
               </ul>
               <Fuente pagina={11} apartado="1.07" imagen="/paginas/manual-11.webp" />
+              <a href="../recursos/#logos" className="inline-flex min-h-11 items-center text-sm font-medium text-rojo underline underline-offset-4">Descargar todas las versiones oficiales</a>
             </div>
             <ul className="grid content-start gap-3 sm:grid-cols-2">
               {construccion.map((r) => (
@@ -216,7 +225,7 @@ export default function Marca() {
             </figure>
             <figure className="grid gap-2">
               <EscenaLogo escena="sobre-rojo" etiqueta="Logo a color sobre rojo" />
-              <figcaption className="flex items-center gap-1.5 text-sm"><XCircle className="size-4 shrink-0 text-rojo" aria-hidden /> A color sobre rojo: pide la negativa</figcaption>
+              <figcaption className="flex items-center gap-1.5 text-sm"><XCircle className="size-4 shrink-0 text-rojo" aria-hidden /> A color sobre rojo: usa una negativa oficial</figcaption>
             </figure>
             <figure className="grid gap-2">
               <EscenaLogo escena="foto-ruidosa" etiqueta="Logo a color sobre foto oscura y cargada" />
@@ -267,10 +276,24 @@ export default function Marca() {
           </TituloBloque>
           <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
             <div className="grid min-w-0 content-start gap-4">
+              <ul className="grid gap-2 rounded-2xl bg-papel p-4" aria-label="Marcas oficiales de FeSMC por nivel">
+                {[
+                  ["fesmc-federal-positivo", "Nivel 1 · FeSMC federal"],
+                  ["fesmc-federal-descriptor-positivo", "Nivel 2 · con descriptor"],
+                  ["ugt-fesmc-bandera-canarias", "Con bandera de Canarias (5.12)"],
+                  ["fesmc-canarias", "FeSMC Canarias"],
+                  ["fesmc-canarias-tenerife", "Nivel insular · Tenerife"],
+                ].map(([archivo, texto]) => (
+                  <li key={archivo} className="grid grid-cols-[1fr_8.5rem] items-center gap-3 rounded-xl bg-white p-3 sm:grid-cols-[1fr_11rem]">
+                    <LogoOficialImg archivo={archivo} alt={texto} className="max-h-12 w-full object-contain object-left" />
+                    <span className="text-xs text-gris-437">{texto}</span>
+                  </li>
+                ))}
+              </ul>
               <div className="rounded-2xl bg-papel p-5">
                 <LogoFesmc className="w-full" alt="Logo UGT FeSMC Canarias" />
                 <p className="mt-4 text-sm leading-relaxed">
-                  <strong className="font-medium">UGT FeSMC Canarias</strong> sigue el esquema de <strong className="font-medium">federación con denominación territorial</strong> (manual 5.12): marca UGT + bandera simplificada de Canarias + nombre de la federación. La línea «Canarias» va en Roboto, como los niveles editables.
+                  <strong className="font-medium">UGT FeSMC Canarias</strong> sigue el esquema de <strong className="font-medium">federación con denominación territorial</strong> (manual 5.12): marca UGT + bandera simplificada de Canarias + nombre de la federación. La línea «Canarias» (y la isla en el nivel insular) va en Roboto, como los niveles editables. No hay versión negativa de FeSMC Canarias entre los archivos oficiales.
                 </p>
               </div>
               <div className="overflow-x-auto rounded-2xl ring-1 ring-gris-435/60">
@@ -287,7 +310,7 @@ export default function Marca() {
                   <tbody>
                     {nivelesFederacion.map((n) => (
                       <tr key={n.nivel} className="border-t border-gris-435/40">
-                        <td className="p-3 text-xl font-light text-rojo">{n.nivel}</td>
+                        <td className={`p-3 font-light whitespace-nowrap text-rojo ${typeof n.nivel === "string" ? "text-sm" : "text-xl"}`}>{n.nivel}</td>
                         <td className="p-3">
                           {n.nombre}
                           <span className="block text-xs text-gris-437">{n.ejemplo}</span>

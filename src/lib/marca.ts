@@ -106,16 +106,16 @@ export const construccion: Regla[] = [
 ]
 
 export const versiones = [
-  { nombre: "Policromática", uso: "Uso principal. Siempre en digital y preferente en impresos.", pagina: 11 },
-  { nombre: "Negativa policromática", uso: "Sobre rojo corporativo y fondos oscuros: logotipo en blanco y símbolo con reserva blanca.", pagina: 11 },
-  { nombre: "Outline para fondos de color", uso: "Uso decorativo.", pagina: 11 },
-  { nombre: "Monocromática (positiva y negativa)", uso: "Solo cuando se imprime a una tinta plana (motivos técnicos o económicos) o para máxima visibilidad a distancia en actos. Nunca en digital.", pagina: 11 },
+  { nombre: "Policromática (con volumen)", uso: "Uso principal. Siempre en digital y preferente en impresos.", pagina: 11, logo: "ugt-volumen" },
+  { nombre: "Negativa policromática (con volumen)", uso: "Sobre rojo corporativo y fondos oscuros: UGT en blanco y símbolo con reserva blanca. Hay archivo oficial transparente y montado sobre rojo #E4002B.", pagina: 11, logo: "ugt-neg-volumen" },
+  { nombre: "Con perfil blanco", uso: "Archivo oficial con volumen y un perfil blanco alrededor de letras y símbolo, pensado para fondos de color u oscuros.", pagina: 11, logo: "ugt-perfil" },
+  { nombre: "Monocromática (plana), positiva y negativa", uso: "Solo cuando se imprime a una tinta plana (motivos técnicos o económicos) o para máxima visibilidad a distancia en actos. Nunca en digital.", pagina: 11, logo: "ugt-plano" },
 ]
 
 export const fondos: Regla[] = [
   {
     titulo: "Fondos corporativos",
-    texto: "Sobre blanco, versión policromática. Sobre rojo 185 C, versión negativa (UGT en blanco). Sobre gris oscuro 438 C, negativa como principal; la UGT en rojo es la versión secundaria.",
+    texto: "Sobre blanco, versión policromática. Sobre rojo 185 C, versión negativa (UGT en blanco): existe en archivo oficial para UGT y para FeSMC federal. Sobre gris oscuro 438 C, negativa como principal; la UGT en rojo es la versión secundaria.",
     pagina: 16,
     apartado: "1.12",
   },
@@ -150,6 +150,7 @@ export const nivelesFederacion = [
   { nivel: 1, nombre: "Federación", ejemplo: "UGT | FeSMC", tipo: "Marca estable", tipografia: "Panton Bold" },
   { nivel: 2, nombre: "Federación + descriptor", ejemplo: "UGT | FeSMC Servicios, Movilidad y Consumo", tipo: "Marca estable", tipografia: "Panton Bold" },
   { nivel: 3, nombre: "Federación + territorial + provincia o comarca", ejemplo: "UGT [bandera] FICA Badajoz", tipo: "Marca editable", tipografia: "Roboto Medium y Regular" },
+  { nivel: "3 · insular", nombre: "Federación + territorial + isla (aplicación canaria)", ejemplo: "UGT [bandera] FeSMC Canarias Tenerife", tipo: "Archivo oficial del equipo", tipografia: "Roboto (como el nivel 3)" },
   { nivel: 4, nombre: "Sector + federación", ejemplo: "UGT | Aéreo FeSMC", tipo: "Marca editable", tipografia: "Roboto Medium y Light" },
   { nivel: 5, nombre: "Sección sindical + federación", ejemplo: "UGT | OPEL FICA", tipo: "Marca editable", tipografia: "Roboto Medium y Light" },
 ]
@@ -157,7 +158,7 @@ export const nivelesFederacion = [
 export const reglasFederacion: Regla[] = [
   {
     titulo: "FeSMC tiene marca propia estable",
-    texto: "La Federación de Servicios, Movilidad y Consumo tiene marcas de nivel 1 (UGT | FeSMC) y nivel 2 (con el descriptor «Servicios, Movilidad y Consumo»), en positivo y negativo. No son editables.",
+    texto: "La Federación de Servicios, Movilidad y Consumo tiene marcas de nivel 1 (UGT | FeSMC) y nivel 2 (con el descriptor «Servicios, Movilidad y Consumo»), en positivo y negativo; las cuatro están en Recursos. No son editables.",
     pagina: 75,
     apartado: "5.05",
   },
@@ -166,6 +167,12 @@ export const reglasFederacion: Regla[] = [
     texto: "Las federaciones que se subdividen por territorio llevan la bandera regional simplificada entre el símbolo de UGT y el nombre de la federación, en el tamaño estipulado. Es el esquema del logo FeSMC Canarias.",
     pagina: 82,
     apartado: "5.12",
+  },
+  {
+    titulo: "Nivel insular: FeSMC Canarias Tenerife",
+    texto: "El archivo oficial añade la isla en una tercera línea bajo «Canarias». El manual no nombra el nivel insular: la isla ocupa el lugar que reserva a provincia o comarca (nivel 3, Roboto), y se mantiene el máximo de 4 líneas. Para otras islas, pide la marca a la Oficina de la Marca en lugar de componerla.",
+    pagina: 84,
+    apartado: "5.14",
   },
   {
     titulo: "Bandera de Canarias simplificada",

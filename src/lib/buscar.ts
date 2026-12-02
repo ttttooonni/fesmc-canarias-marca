@@ -3,6 +3,7 @@ import { mensajes, ugtEs } from "./argumentario"
 import { todosLosColores } from "./colores"
 import { decalogo, listaPrePublicacion } from "./decalogo"
 import { causasMensuales, construccion, convivenciaCcoo, fondos, guiaRapida, reglasFederacion, submarcas, tipografias, usosIncorrectos, versiones } from "./marca"
+import { logosOficiales } from "./logos"
 import { normalizar } from "./texto"
 
 export type Entrada = { id: string; titulo: string; texto: string; ruta: string; seccion: string }
@@ -27,7 +28,8 @@ export function construirIndice(): Entrada[] {
   mensajes.forEach((m) => e.push({ id: `msg-${m.id}`, titulo: m.texto, texto: `${m.tema}. ${m.hashtags.map((h) => `#${h}`).join(" ")} ${m.fuente}`, ruta: `/argumentario/#m-${m.id}`, seccion: "Argumentario" }))
   decalogo.forEach((p) => e.push({ id: `punto-${p.n}`, titulo: `${p.n}. ${p.titulo}`, texto: `${p.idea} ${p.ejemplo || ""}`, ruta: `/decalogo/#punto-${p.n}`, seccion: "Decálogo" }))
   listaPrePublicacion.forEach((i) => e.push({ id: `lista-${i.id}`, titulo: i.texto, texto: `Lista antes de publicar · ${i.origen}`, ruta: "/decalogo/#lista", seccion: "Decálogo" }))
-  e.push({ id: "logos", titulo: "Descargar logos FeSMC Canarias", texto: "PNG WebP transparente fondo blanco cian símbolo iconos", ruta: "/recursos/#logos", seccion: "Recursos" })
+  logosOficiales.forEach((l) => e.push({ id: `logo-${l.id}`, titulo: `Logo ${l.nombre}`, texto: `${l.grupo}. ${l.uso} Descargar PNG.`, ruta: `/recursos/#logo-${l.id}`, seccion: "Recursos" }))
+  e.push({ id: "logos", titulo: "Descargar logos oficiales", texto: "PNG WebP transparente negativo volumen plano FeSMC Canarias Tenerife símbolo iconos", ruta: "/recursos/#logos", seccion: "Recursos" })
   e.push({ id: "app-equipo", titulo: "App del equipo de comunicación", texto: "Fichas, coordinación, calendario editorial, Sindi y Cato", ruta: "/recursos/#enlaces", seccion: "Recursos" })
   e.push({ id: "test", titulo: "¿Está bien usado el logo?", texto: "Test de uso de la marca", ruta: "/test-logo/", seccion: "Test" })
   return e

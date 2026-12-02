@@ -1,5 +1,5 @@
 /* Service worker de la Guía de marca UGT FeSMC Canarias. */
-const CACHE = "fesmc-marca-v1"
+const CACHE = "fesmc-marca-v2"
 
 async function guardar(cache, url) {
   try {
