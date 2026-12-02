@@ -16,8 +16,8 @@ export function GaleriaLogos({ soloGrupos, descargas = true }: { soloGrupos?: Gr
               .filter((l) => l.grupo === g)
               .map((l) => (
                 <li key={l.id} id={`logo-${l.id}`} className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl ring-1 ring-gris-435/60">
-                  <div className={`grid place-items-center p-5 ${fondos[l.fondo]} ${l.archivo.startsWith("ugt-vertical") ? "h-56" : "aspect-[16/7]"}`}>
-                    <LogoOficialImg archivo={l.archivo} alt={l.nombre} className="max-h-full max-w-full object-contain" />
+                  <div className={`flex items-center justify-center overflow-hidden p-5 ${fondos[l.fondo]} ${l.archivo.startsWith("ugt-vertical") ? "h-56" : "aspect-[16/7]"}`}>
+                    <LogoOficialImg archivo={l.archivo} alt={l.nombre} className={l.archivo.startsWith("ugt-vertical") ? "h-full w-auto object-contain" : "max-h-full max-w-full object-contain"} />
                   </div>
                   <div className="flex flex-1 flex-col gap-1 p-4">
                     <h4 className="font-medium">{l.nombre}</h4>
