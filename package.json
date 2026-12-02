@@ -1,0 +1,32 @@
+{
+  "name": "fesmc-canarias-marca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guía de marca y comunicación de UGT FeSMC Canarias (PWA sin servidor).",
+  "scripts": {
+    "dev": "next dev -p 4180",
+    "prebuild": "node scripts/preparar-estaticos.mjs",
+    "build": "next build",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "^5.3.0",
+    "lucide-react": "^1.86.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5",
+    "vitest": "^3.2.7"
+  }
+}
